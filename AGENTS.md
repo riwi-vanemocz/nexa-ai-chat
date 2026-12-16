@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,10 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Nexa frontend
+
+- Keep demo content and send validation in `src/lib/nexa-demo.ts`, local conversation state in `src/hooks/use-demo-chat.ts`, and presentational pieces in `src/components/nexa/`; this isolates the future server request from the interface.
+- Keep provider calls and secrets out of browser code. A later OpenRouter integration must validate and sanitize messages and history on the server; never describe sanitization as guaranteed sensitive-data detection.

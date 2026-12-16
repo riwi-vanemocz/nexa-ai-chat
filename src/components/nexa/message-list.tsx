@@ -1,0 +1,114 @@
+import { AlertCircle, Bot, RotateCcw, X } from "lucide-react";
+import { useEffect, useRef } from "react";
+
+import type { ChatMessage, ChatStatus, StarterPrompt } from "@/lib/nexa-demo";
+import { MessageBubble } from "./message-bubble";
+import { WelcomePanel } from "./welcome-panel";
+
+interface MessageListProps {
+  messages: ChatMessage[];
+  status: ChatStatus;
+  onSelectPrompt: (prompt: StarterPrompt) => void;
+  onRetry: () => void;
+  onDismissError: () => void;
+}
+
+export function MessageList({
+  messages,
+  status,
+  onSelectPrompt,
+  onRetry,
+  onDismissError,
+}: MessageListProps) {
+  const scrollArea = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const area = scrollArea.current;
+    if (!area) return;
+
+    if (messages.length === 0) {
+      area.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    area.scrollTo({
+      top: area.scrollHeight,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [messages.length, status]);
+
+  return (
+    <div
+      ref={scrollArea}
+      className="min-h-0 flex-1 overflow-y-auto bg-background"
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions text"
+      aria-label="Conversation with Nexa"
+    >
+      {messages.length === 0 ? (
+        <WelcomePanel onSelectPrompt={onSelectPrompt} />
+      ) : (
+        <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 py-6 sm:px-6 sm:py-8">
+          {messages.map((message) => (
+            <MessageBubble key={message.id} message={message} />
+          ))}
+
+          {status === "typing" && (
+            <div
+              className="flex items-start gap-2.5"
+              role="status"
+              aria-label="Nexa is preparing a demo response"
+            >
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-lavender-soft text-primary">
+                <Bot className="size-4" aria-hidden="true" />
+              </span>
+              <div className="rounded-2xl rounded-tl-md border border-border bg-card px-4 py-3 shadow-xs">
+                <div className="flex items-center gap-2">
+                  <span className="flex items-center gap-1" aria-hidden="true">
+                    <span className="size-1.5 animate-bounce rounded-full bg-primary motion-reduce:animate-none" />
+                    <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:120ms] motion-reduce:animate-none" />
+                    <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:240ms] motion-reduce:animate-none" />
+                  </span>
+                  <span className="text-xs text-muted-foreground">Preparing a demo reply…</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {status === "error" && (
+            <div
+              role="alert"
+              className="flex items-start gap-3 rounded-xl border border-destructive/25 bg-destructive-soft p-4 text-destructive-ink"
+            >
+              <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <h2 className="text-sm font-bold">The demo reply couldn’t load</h2>
+                <p className="mt-1 text-xs leading-5 sm:text-sm">
+                  This is a preview of an error state. You can retry or start a new chat.
+                </p>
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className="mt-3 inline-flex items-center gap-2 rounded-lg border border-destructive/25 bg-card px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                  Retry demo reply
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={onDismissError}
+                className="flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+                aria-label="Dismiss error"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

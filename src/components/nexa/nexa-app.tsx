@@ -1,0 +1,74 @@
+import { MessageCircle, Sparkles } from "lucide-react";
+import { useState } from "react";
+
+import { useDemoChat } from "@/hooks/use-demo-chat";
+import { ChatComposer } from "./chat-composer";
+import { ChatHeader } from "./chat-header";
+import { MessageList } from "./message-list";
+import { PrivacyPanel } from "./privacy-panel";
+
+export function NexaApp() {
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const chat = useDemoChat();
+
+  return (
+    <div className="min-h-dvh bg-background text-foreground">
+      <ChatHeader
+        privacyOpen={privacyOpen}
+        onTogglePrivacy={() => setPrivacyOpen((open) => !open)}
+        onNewChat={chat.startNewChat}
+      />
+
+      <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-4 px-3 py-3 sm:px-6 sm:py-5 lg:grid lg:h-[calc(100dvh-76px)] lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-6 lg:py-6">
+        <aside className="hidden min-h-0 lg:block" aria-label="Demo information">
+          <PrivacyPanel onPreviewError={chat.previewError} />
+        </aside>
+
+        {privacyOpen && (
+          <aside
+            id="mobile-privacy-panel"
+            className="lg:hidden"
+            aria-label="Privacy and demo information"
+          >
+            <PrivacyPanel onPreviewError={chat.previewError} />
+          </aside>
+        )}
+
+        <section
+          aria-label="Nexa demo chat"
+          className="flex h-[calc(100dvh-100px)] min-h-[520px] min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft sm:h-[calc(100dvh-116px)] lg:h-auto lg:min-h-0"
+        >
+          <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-lavender-soft text-primary">
+                <MessageCircle className="size-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold text-foreground">Chat with Nexa</h2>
+                <p className="text-[11px] text-muted-foreground">Local interface demonstration</p>
+              </div>
+            </div>
+            <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-lavender-soft px-2.5 py-1 text-[10px] font-bold text-primary sm:text-[11px]">
+              <Sparkles className="size-3" aria-hidden="true" />
+              Demo replies
+            </span>
+          </div>
+
+          <MessageList
+            messages={chat.messages}
+            status={chat.status}
+            onSelectPrompt={(prompt) => chat.sendMessage(prompt.prompt)}
+            onRetry={chat.retryDemoReply}
+            onDismissError={chat.dismissError}
+          />
+          <ChatComposer
+            draft={chat.draft}
+            status={chat.status}
+            onDraftChange={chat.setDraft}
+            onSend={chat.sendMessage}
+          />
+        </section>
+      </main>
+    </div>
+  );
+}
