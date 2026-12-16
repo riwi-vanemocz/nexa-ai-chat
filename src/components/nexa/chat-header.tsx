@@ -17,12 +17,13 @@ export function ChatHeader({ privacyOpen, onTogglePrivacy, onNewChat }: ChatHead
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <span className="text-xl font-bold tracking-tight text-foreground">Nexa</span>
-              <span className="rounded-full border border-lavender bg-lavender-soft px-2.5 py-1 text-[11px] font-semibold text-primary">
-                Demo mode
+              <span className="rounded-full border border-lavender bg-lavender-soft px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-primary">
+                <span className="sm:hidden">Demostración</span>
+                <span className="hidden sm:inline">Modo de demostración</span>
               </span>
             </div>
             <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
-              Your personal AI assistant
+              Tu asistente de inteligencia artificial
             </p>
           </div>
         </div>
@@ -36,8 +37,8 @@ export function ChatHeader({ privacyOpen, onTogglePrivacy, onNewChat }: ChatHead
             onClick={onTogglePrivacy}
           >
             <Info className="size-4" aria-hidden="true" />
-            <span className="hidden min-[390px]:inline">Privacy</span>
-            <span className="sr-only min-[390px]:hidden">Privacy information</span>
+            <span className="hidden min-[430px]:inline">Privacidad</span>
+            <span className="sr-only min-[430px]:hidden">Información de privacidad</span>
           </button>
           <button
             type="button"
@@ -45,8 +46,8 @@ export function ChatHeader({ privacyOpen, onTogglePrivacy, onNewChat }: ChatHead
             onClick={onNewChat}
           >
             <Plus className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">New chat</span>
-            <span className="sr-only sm:hidden">Start a new chat</span>
+            <span className="hidden sm:inline">Nueva conversación</span>
+            <span className="sr-only sm:hidden">Iniciar una nueva conversación</span>
           </button>
         </div>
       </div>

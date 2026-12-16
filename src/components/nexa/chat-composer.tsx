@@ -30,11 +30,11 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
       <form
         onSubmit={handleSubmit}
         className="mx-auto w-full max-w-4xl"
-        aria-label="Send Nexa a message"
+        aria-label="Enviar un mensaje a Nexa"
       >
         <div className="rounded-xl border border-input bg-background p-2 shadow-xs transition-colors focus-within:border-lavender focus-within:ring-3 focus-within:ring-ring/25">
           <label htmlFor="nexa-message" className="sr-only">
-            Message Nexa
+            Escribe tu mensaje para Nexa
           </label>
           <textarea
             id="nexa-message"
@@ -46,20 +46,20 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
             // Preview tooling can hide the text caret before React hydrates.
             suppressHydrationWarning
             disabled={status === "typing"}
-            placeholder={status === "typing" ? "Nexa is preparing a demo reply…" : "Message Nexa…"}
+            placeholder={status === "typing" ? "Nexa está pensando..." : "Escribe tu mensaje..."}
             className="max-h-36 min-h-14 w-full resize-none bg-transparent px-2 py-1.5 text-sm leading-6 text-foreground outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-16"
           />
           <div className="flex items-end justify-between gap-3 px-1 pb-0.5">
             <p className="hidden text-[11px] text-muted-foreground sm:block">
-              Enter to send · Shift + Enter for a new line
+              Intro para enviar · Mayús + Intro para una nueva línea
             </p>
             <p className="text-[11px] text-muted-foreground sm:hidden">
-              Shift + Enter for a new line
+              Mayús + Intro para una nueva línea
             </p>
             <div className="flex shrink-0 items-center gap-3">
               <span
                 className="text-[11px] text-muted-foreground tabular-nums"
-                aria-label={`${draft.length} of ${MAX_MESSAGE_LENGTH} characters`}
+                aria-label={`${draft.length} de ${MAX_MESSAGE_LENGTH} caracteres`}
               >
                 {draft.length}/{MAX_MESSAGE_LENGTH}
               </span>
@@ -67,7 +67,7 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
                 type="submit"
                 disabled={!canSend}
                 className="inline-flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs transition-all hover:bg-primary-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
-                aria-label="Send message"
+                aria-label="Enviar mensaje"
               >
                 <ArrowUp className="size-5" strokeWidth={2} aria-hidden="true" />
               </button>
@@ -76,7 +76,7 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
         </div>
         <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-muted-foreground">
           <LockKeyhole className="size-3 shrink-0" aria-hidden="true" />
-          Demo only — messages are not sent to an AI provider or saved.
+          Solo demostración: tus mensajes no se envían a ningún proveedor de IA ni se guardan.
         </p>
       </form>
     </div>

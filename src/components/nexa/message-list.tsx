@@ -45,7 +45,7 @@ export function MessageList({
       role="log"
       aria-live="polite"
       aria-relevant="additions text"
-      aria-label="Conversation with Nexa"
+      aria-label="Conversación con Nexa"
     >
       {messages.length === 0 ? (
         <WelcomePanel onSelectPrompt={onSelectPrompt} />
@@ -56,11 +56,7 @@ export function MessageList({
           ))}
 
           {status === "typing" && (
-            <div
-              className="flex items-start gap-2.5"
-              role="status"
-              aria-label="Nexa is preparing a demo response"
-            >
+            <div className="flex items-start gap-2.5" role="status" aria-label="Nexa está pensando">
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-lavender-soft text-primary">
                 <Bot className="size-4" aria-hidden="true" />
               </span>
@@ -71,7 +67,7 @@ export function MessageList({
                     <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:120ms] motion-reduce:animate-none" />
                     <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:240ms] motion-reduce:animate-none" />
                   </span>
-                  <span className="text-xs text-muted-foreground">Preparing a demo reply…</span>
+                  <span className="text-xs text-muted-foreground">Nexa está pensando...</span>
                 </div>
               </div>
             </div>
@@ -84,9 +80,12 @@ export function MessageList({
             >
               <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
               <div className="min-w-0 flex-1">
-                <h2 className="text-sm font-bold">The demo reply couldn’t load</h2>
+                <h2 className="text-sm font-bold">
+                  No se pudo completar la solicitud. Inténtalo de nuevo.
+                </h2>
                 <p className="mt-1 text-xs leading-5 sm:text-sm">
-                  This is a preview of an error state. You can retry or start a new chat.
+                  Este es un ejemplo del estado de error. Puedes reintentar o iniciar una nueva
+                  conversación.
                 </p>
                 <button
                   type="button"
@@ -94,14 +93,14 @@ export function MessageList({
                   className="mt-3 inline-flex items-center gap-2 rounded-lg border border-destructive/25 bg-card px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
                 >
                   <RotateCcw className="size-3.5" aria-hidden="true" />
-                  Retry demo reply
+                  Reintentar respuesta
                 </button>
               </div>
               <button
                 type="button"
                 onClick={onDismissError}
                 className="flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
-                aria-label="Dismiss error"
+                aria-label="Cerrar aviso de error"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>

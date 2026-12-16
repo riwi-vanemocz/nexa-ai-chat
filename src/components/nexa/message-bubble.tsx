@@ -12,10 +12,10 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
   if (isUser) {
     return (
-      <article className="flex justify-end" aria-label="Your message">
+      <article className="flex justify-end" aria-label="Tu mensaje">
         <div className="max-w-[88%] sm:max-w-[76%]">
           <p className="mb-1.5 pr-1 text-right text-[11px] font-semibold text-muted-foreground">
-            You
+            Tú
           </p>
           <div className="rounded-2xl rounded-tr-md bg-primary px-4 py-3 text-sm leading-6 whitespace-pre-wrap text-primary-foreground shadow-xs">
             {message.content}
@@ -26,7 +26,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
   }
 
   return (
-    <article className="flex items-start gap-2.5" aria-label="Nexa demo response">
+    <article className="flex items-start gap-2.5" aria-label="Respuesta de demostración de Nexa">
       <span className="mt-5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-lavender-soft text-primary">
         <Bot className="size-4" aria-hidden="true" />
       </span>
@@ -34,7 +34,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         <div className="mb-1.5 flex items-center gap-2 pl-1">
           <p className="text-[11px] font-semibold text-muted-foreground">Nexa</p>
           <span className="rounded-full bg-lavender-soft px-2 py-0.5 text-[10px] font-bold text-primary">
-            Demo
+            Demostración
           </span>
         </div>
         <div className="rounded-2xl rounded-tl-md border border-border bg-card px-4 py-3 text-sm leading-6 whitespace-pre-wrap text-foreground shadow-xs">

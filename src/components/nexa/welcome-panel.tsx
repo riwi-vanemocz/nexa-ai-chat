@@ -18,19 +18,19 @@ export function WelcomePanel({ onSelectPrompt }: WelcomePanelProps) {
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-1 py-8 text-center sm:py-12">
       <NexaLogo className="size-14 rounded-2xl" iconClassName="size-7" />
       <p className="mt-5 text-xs font-bold tracking-[0.16em] text-primary uppercase">
-        Meet your learning companion
+        Tu espacio para aprender y crear
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-4xl">
-        Hi, I’m Nexa.
+      <h1 className="mt-2 max-w-2xl text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-4xl">
+        Hola, soy Nexa. ¿En qué puedo ayudarte hoy?
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-        A friendly space to explore ideas, make plans, and learn something new. Choose a starter
-        below or write your own message.
+        Explora ideas, organiza tus planes y aprende algo nuevo. Elige una sugerencia o escribe tu
+        propio mensaje.
       </p>
 
       <div
         role="note"
-        aria-label="Sensitive information warning"
+        aria-label="Advertencia sobre información sensible"
         className="mt-6 flex w-full items-start gap-3 rounded-xl border border-warning-border bg-warning px-4 py-3.5 text-left"
       >
         <ShieldAlert
@@ -39,11 +39,11 @@ export function WelcomePanel({ onSelectPrompt }: WelcomePanelProps) {
         />
         <div>
           <h2 className="text-sm font-bold text-warning-foreground">
-            Keep your personal information private
+            Protege tu información personal
           </h2>
           <p className="mt-1 text-xs leading-5 text-warning-foreground sm:text-sm sm:leading-6">
-            Do not enter passwords, ID numbers, financial details, or other sensitive personal
-            information.
+            No compartas contraseñas, números de documento, datos bancarios ni información personal
+            sensible.
           </p>
         </div>
       </div>

@@ -18,24 +18,24 @@ export interface StarterPrompt {
 export const STARTER_PROMPTS: StarterPrompt[] = [
   {
     id: "study",
-    title: "Plan a study session",
-    prompt: "Help me plan a focused 30-minute study session.",
+    title: "Planifica una sesión de estudio",
+    prompt: "Ayúdame a planificar una sesión de estudio concentrada de 30 minutos.",
     response:
-      "Here’s a sample 30-minute study plan:\n\n1. Choose one clear goal — 3 minutes\n2. Focus without distractions — 20 minutes\n3. Review what you learned — 5 minutes\n4. Write down your next step — 2 minutes\n\nThis is a pre-written example of how Nexa could help.",
+      "Aquí tienes un ejemplo de plan de estudio de 30 minutos:\n\n1. Define un objetivo claro — 3 minutos\n2. Concéntrate sin distracciones — 20 minutos\n3. Repasa lo que aprendiste — 5 minutos\n4. Anota tu próximo paso — 2 minutos\n\nEste es un ejemplo preescrito de cómo Nexa podría ayudarte.",
   },
   {
     id: "explain",
-    title: "Explain a topic simply",
-    prompt: "Explain a new topic to me in simple terms.",
+    title: "Explica un tema de forma sencilla",
+    prompt: "Explícame un tema nuevo con palabras sencillas.",
     response:
-      "In the full version, Nexa could break a topic into small ideas, use an everyday analogy, and check your understanding with a question.\n\nFor now, this pre-written reply lets you try the conversation layout without an AI connection.",
+      "En la versión completa, Nexa podría dividir un tema en ideas pequeñas, usar una analogía cotidiana y comprobar tu comprensión con una pregunta.\n\nPor ahora, esta respuesta preescrita te permite probar la conversación sin una conexión a un modelo de IA.",
   },
   {
     id: "brainstorm",
-    title: "Brainstorm a project",
-    prompt: "Help me brainstorm a personal project idea.",
+    title: "Genera ideas para un proyecto",
+    prompt: "Ayúdame a generar ideas para un proyecto personal.",
     response:
-      "A useful brainstorm could start with three questions:\n\n• What problem would you enjoy solving?\n• Who would use the result?\n• What is the smallest version you could finish in a week?\n\nThis is sample content for the demo, not an AI-generated answer.",
+      "Una lluvia de ideas útil podría comenzar con tres preguntas:\n\n• ¿Qué problema te gustaría resolver?\n• ¿Quién usaría el resultado?\n• ¿Cuál es la versión más pequeña que podrías terminar en una semana?\n\nEste contenido es un ejemplo para la demostración, no una respuesta generada por IA.",
   },
 ];
 
@@ -49,6 +49,6 @@ export function getDemoReply(message: string) {
 
   return (
     starter?.response ??
-    "Thanks for trying Nexa’s interface demo. I can’t answer your message yet, but this shows where a response will appear after an AI model is selected and connected."
+    "Gracias por probar la demostración de Nexa. Todavía no puedo responder tu mensaje, pero aquí aparecerá la respuesta cuando se seleccione y conecte un modelo de IA."
   );
 }
