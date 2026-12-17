@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { canSendMessage, getDemoReply, MAX_MESSAGE_LENGTH, STARTER_PROMPTS } from "@/lib/nexa-demo";
+import {
+  canSendMessage,
+  getDemoReply,
+  getDemoResponse,
+  MAX_MESSAGE_LENGTH,
+  STARTER_PROMPTS,
+} from "@/lib/nexa-demo";
 
 describe("Nexa demo message rules", () => {
   it("does not allow an empty or whitespace-only message", () => {
@@ -28,5 +34,37 @@ describe("Nexa demo message rules", () => {
 
     expect(getDemoReply(starter.prompt)).toBe(starter.response);
     expect(getDemoReply("A different question")).not.toBe(starter.response);
+  });
+
+  it("returns the verified static source with the culture question", () => {
+    const starter = STARTER_PROMPTS.find((item) => item.id === "source");
+    expect(starter).toBeDefined();
+    if (!starter) return;
+
+    const response = getDemoResponse(starter.prompt);
+    expect(response.source?.url).toBe("https://spaceplace.nasa.gov/blue-sky/sp/");
+    expect(response.source?.organization).toContain("NASA");
+    expect(response.isHonestError).toBe(false);
+  });
+
+  it("marks the honest error scenario without inventing a source", () => {
+    const starter = STARTER_PROMPTS.find((item) => item.id === "honest-error");
+    expect(starter).toBeDefined();
+    if (!starter) return;
+
+    const response = getDemoResponse(starter.prompt);
+    expect(response.isHonestError).toBe(true);
+    expect(response.source).toBeNull();
+    expect(response.content).toContain("No inventaré una respuesta ni una fuente");
+  });
+
+  it("keeps manual replies deterministic and clearly disconnected from AI", () => {
+    const first = getDemoResponse("Esta es una consulta propia");
+    const second = getDemoResponse("Esta es una consulta propia");
+
+    expect(first).toEqual(second);
+    expect(first.content).toContain("respuesta de demostración");
+    expect(first.content).toContain("no está conectada a un modelo de IA");
+    expect(first.source).toBeNull();
   });
 });

@@ -4,11 +4,11 @@ import { NexaLogo } from "./nexa-logo";
 
 interface ChatHeaderProps {
   privacyOpen: boolean;
-  onTogglePrivacy: () => void;
+  onOpenPrivacy: () => void;
   onNewChat: () => void;
 }
 
-export function ChatHeader({ privacyOpen, onTogglePrivacy, onNewChat }: ChatHeaderProps) {
+export function ChatHeader({ privacyOpen, onOpenPrivacy, onNewChat }: ChatHeaderProps) {
   return (
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex h-[76px] w-full max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6">
@@ -31,10 +31,11 @@ export function ChatHeader({ privacyOpen, onTogglePrivacy, onNewChat }: ChatHead
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring lg:hidden"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
             aria-expanded={privacyOpen}
-            aria-controls="mobile-privacy-panel"
-            onClick={onTogglePrivacy}
+            aria-controls="nexa-privacy-dialog"
+            aria-haspopup="dialog"
+            onClick={onOpenPrivacy}
           >
             <Info className="size-4" aria-hidden="true" />
             <span className="hidden min-[430px]:inline">Privacidad</span>

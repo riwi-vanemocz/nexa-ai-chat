@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   canSendMessage,
-  getDemoReply,
+  getDemoResponse,
   STARTER_PROMPTS,
   type ChatMessage,
   type ChatStatus,
@@ -12,7 +12,7 @@ const DEMO_RESPONSE_DELAY_MS = 900;
 
 /**
  * Local-only conversation state for the interface demo.
- * Replace the timer and getDemoReply call with a server request in a later
+ * Replace the timer and getDemoResponse call with a server request in a later
  * iteration. No message is transmitted or persisted here.
  */
 export function useDemoChat() {
@@ -42,10 +42,13 @@ export function useDemoChat() {
     clearPendingResponse();
     setStatus("typing");
     responseTimer.current = setTimeout(() => {
+      const reply = getDemoResponse(message);
       const assistantMessage: ChatMessage = {
         id: nextId.current++,
         role: "assistant",
-        content: getDemoReply(message),
+        content: reply.content,
+        ...(reply.source ? { source: reply.source } : {}),
+        ...(reply.isHonestError ? { isHonestError: true } : {}),
       };
 
       setMessages((current) => [...current, assistantMessage]);

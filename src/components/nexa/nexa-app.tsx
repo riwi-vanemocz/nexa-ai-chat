@@ -4,35 +4,47 @@ import { useState } from "react";
 import { useDemoChat } from "@/hooks/use-demo-chat";
 import { ChatComposer } from "./chat-composer";
 import { ChatHeader } from "./chat-header";
+import { HumanHelpDialog } from "./human-help-dialog";
 import { MessageList } from "./message-list";
+import { PrivacyDialog } from "./privacy-dialog";
 import { PrivacyPanel } from "./privacy-panel";
 
 export function NexaApp() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [humanHelpOpen, setHumanHelpOpen] = useState(false);
   const chat = useDemoChat();
+
+  function openHumanHelp() {
+    setPrivacyOpen(false);
+    setHumanHelpOpen(true);
+  }
+
+  function returnToChat() {
+    chat.dismissError();
+    document.getElementById("nexa-message")?.focus();
+  }
+
+  function previewTechnicalError() {
+    setPrivacyOpen(false);
+    chat.previewError();
+  }
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <ChatHeader
         privacyOpen={privacyOpen}
-        onTogglePrivacy={() => setPrivacyOpen((open) => !open)}
+        onOpenPrivacy={() => setPrivacyOpen(true)}
         onNewChat={chat.startNewChat}
       />
 
       <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-4 px-3 py-3 sm:px-6 sm:py-5 lg:grid lg:h-[calc(100dvh-76px)] lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-6 lg:py-6">
         <aside className="hidden min-h-0 lg:block" aria-label="Información de la demostración">
-          <PrivacyPanel onPreviewError={chat.previewError} />
+          <PrivacyPanel
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onHumanHelp={openHumanHelp}
+            onPreviewError={previewTechnicalError}
+          />
         </aside>
-
-        {privacyOpen && (
-          <aside
-            id="mobile-privacy-panel"
-            className="lg:hidden"
-            aria-label="Información de privacidad y de la demostración"
-          >
-            <PrivacyPanel onPreviewError={chat.previewError} />
-          </aside>
-        )}
 
         <section
           aria-label="Conversación de demostración con Nexa"
@@ -64,6 +76,9 @@ export function NexaApp() {
             onSelectPrompt={(prompt) => chat.sendMessage(prompt.prompt)}
             onRetry={chat.retryDemoReply}
             onDismissError={chat.dismissError}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onHumanHelp={openHumanHelp}
+            onReturnToChat={returnToChat}
           />
           <ChatComposer
             draft={chat.draft}
@@ -73,6 +88,14 @@ export function NexaApp() {
           />
         </section>
       </main>
+
+      <PrivacyDialog
+        open={privacyOpen}
+        onOpenChange={setPrivacyOpen}
+        onHumanHelp={openHumanHelp}
+        onPreviewError={previewTechnicalError}
+      />
+      <HumanHelpDialog open={humanHelpOpen} onOpenChange={setHumanHelpOpen} />
     </div>
   );
 }

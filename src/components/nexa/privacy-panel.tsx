@@ -2,18 +2,22 @@ import {
   AlertCircle,
   ArrowUpRight,
   BookOpen,
-  Check,
   FlaskConical,
   Lightbulb,
   ShieldCheck,
-  Sparkles,
+  UserRound,
 } from "lucide-react";
 
 interface PrivacyPanelProps {
+  onOpenPrivacy: () => void;
+  onHumanHelp: () => void;
   onPreviewError: () => void;
 }
 
-export function PrivacyPanel({ onPreviewError }: PrivacyPanelProps) {
+const ACTION_CLASS =
+  "inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
+
+export function PrivacyPanel({ onOpenPrivacy, onHumanHelp, onPreviewError }: PrivacyPanelProps) {
   return (
     <div className="flex flex-col gap-4">
       <section
@@ -24,22 +28,16 @@ export function PrivacyPanel({ onPreviewError }: PrivacyPanelProps) {
           <ShieldCheck className="size-5" aria-hidden="true" />
         </div>
         <h2 id="privacy-title" className="text-base font-bold text-foreground">
-          Privacidad, sin complicaciones
+          Privacidad y límites
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Tus mensajes se procesarán mediante un proveedor de inteligencia artificial cuando
-          conectemos el modelo. Evita incluir información confidencial.
+          La demo no envía mensajes a un proveedor ni guarda el historial. Abre el detalle cuando
+          quieras.
         </p>
-        <ul className="mt-4 space-y-3 border-t border-border pt-4 text-sm text-foreground">
-          <li className="flex items-start gap-2.5">
-            <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>Esta demostración no envía mensajes a ningún servicio.</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>Tu conversación desaparece al actualizar la página.</span>
-          </li>
-        </ul>
+        <button type="button" onClick={onOpenPrivacy} className={`${ACTION_CLASS} mt-4`}>
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          Abrir privacidad
+        </button>
       </section>
 
       <section
@@ -49,30 +47,35 @@ export function PrivacyPanel({ onPreviewError }: PrivacyPanelProps) {
         <div className="flex items-center gap-2">
           <FlaskConical className="size-4 text-primary" aria-hidden="true" />
           <h2 id="demo-title" className="text-sm font-bold text-foreground">
-            Demostración de la interfaz
+            Explora la maqueta
           </h2>
         </div>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Esta versión todavía no está conectada a un modelo de IA real. Las respuestas son ejemplos
-          preescritos.
+          Prueba varios turnos, una respuesta con fuente estática y un error honesto. Nada se genera
+          con IA en esta versión.
         </p>
-        <div className="mt-4 space-y-2.5 text-xs leading-5 text-muted-foreground">
-          <p className="flex items-center gap-2">
-            <Sparkles className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-            Prueba una sugerencia o escribe un mensaje
-          </p>
-          <p className="flex items-center gap-2">
-            <ArrowUpRight className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-            Observa cómo aparece la respuesta de demostración
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onPreviewError}
-          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
-        >
+        <button type="button" onClick={onPreviewError} className={`${ACTION_CLASS} mt-4`}>
           <AlertCircle className="size-3.5" aria-hidden="true" />
-          Ver estado de error
+          Ver error técnico de demostración
+        </button>
+      </section>
+
+      <section
+        aria-labelledby="human-help-title"
+        className="rounded-2xl border border-border bg-card p-5 shadow-soft"
+      >
+        <div className="flex items-center gap-2">
+          <UserRound className="size-4 text-primary" aria-hidden="true" />
+          <h2 id="human-help-title" className="text-sm font-bold text-foreground">
+            ¿Necesitas ayuda humana?
+          </h2>
+        </div>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          Conoce la salida prevista para hablar con una persona, sin enviar ninguna solicitud.
+        </p>
+        <button type="button" onClick={onHumanHelp} className={`${ACTION_CLASS} mt-4`}>
+          <UserRound className="size-3.5" aria-hidden="true" />
+          Hablar con una persona
         </button>
       </section>
 

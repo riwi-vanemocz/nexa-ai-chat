@@ -1,4 +1,4 @@
-import { ArrowUp, LockKeyhole } from "lucide-react";
+import { ArrowUp, LockKeyhole, Sparkles } from "lucide-react";
 import { type FormEvent, type KeyboardEvent } from "react";
 
 import { canSendMessage, MAX_MESSAGE_LENGTH, type ChatStatus } from "@/lib/nexa-demo";
@@ -26,7 +26,7 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
   }
 
   return (
-    <div className="border-t border-border bg-card p-3 sm:p-5">
+    <div className="shrink-0 border-t border-border bg-card p-3 sm:p-5">
       <form
         onSubmit={handleSubmit}
         className="mx-auto w-full max-w-4xl"
@@ -43,10 +43,15 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
             onKeyDown={handleKeyDown}
             maxLength={MAX_MESSAGE_LENGTH}
             rows={2}
+            aria-describedby="nexa-demo-limits"
             // Preview tooling can hide the text caret before React hydrates.
             suppressHydrationWarning
             disabled={status === "typing"}
-            placeholder={status === "typing" ? "Nexa está pensando..." : "Escribe tu mensaje..."}
+            placeholder={
+              status === "typing"
+                ? "Nexa está preparando una respuesta de demostración…"
+                : "Escribe tu mensaje..."
+            }
             className="max-h-36 min-h-14 w-full resize-none bg-transparent px-2 py-1.5 text-sm leading-6 text-foreground outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-16"
           />
           <div className="flex items-end justify-between gap-3 px-1 pb-0.5">
@@ -74,10 +79,21 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
             </div>
           </div>
         </div>
-        <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-muted-foreground">
-          <LockKeyhole className="size-3 shrink-0" aria-hidden="true" />
-          Solo demostración: tus mensajes no se envían a ningún proveedor de IA ni se guardan.
-        </p>
+        <div id="nexa-demo-limits" className="mt-2.5 space-y-1.5 text-center">
+          <p className="flex items-start justify-center gap-1.5 text-[11px] leading-4 text-muted-foreground">
+            <Sparkles className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
+            <span>
+              Modo demostración: respuestas de ejemplo, no es una IA conectada ni verifica
+              información en tiempo real. No sustituye asesoría profesional.
+            </span>
+          </p>
+          <p className="flex items-start justify-center gap-1.5 text-[11px] leading-4 text-muted-foreground">
+            <LockKeyhole className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
+            <span>
+              No compartas datos sensibles. La demo no envía mensajes ni guarda el historial.
+            </span>
+          </p>
+        </div>
       </form>
     </div>
   );

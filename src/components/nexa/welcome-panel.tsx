@@ -1,4 +1,12 @@
-import { ArrowUpRight, BookOpen, BrainCircuit, Lightbulb, ShieldAlert } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  BookOpenCheck,
+  BrainCircuit,
+  CircleHelp,
+  Lightbulb,
+  ShieldAlert,
+} from "lucide-react";
 
 import { STARTER_PROMPTS, type StarterPrompt } from "@/lib/nexa-demo";
 import { NexaLogo } from "./nexa-logo";
@@ -7,13 +15,16 @@ const PROMPT_ICONS = {
   study: BookOpen,
   explain: BrainCircuit,
   brainstorm: Lightbulb,
+  source: BookOpenCheck,
+  "honest-error": CircleHelp,
 };
 
 interface WelcomePanelProps {
   onSelectPrompt: (prompt: StarterPrompt) => void;
+  onOpenPrivacy: () => void;
 }
 
-export function WelcomePanel({ onSelectPrompt }: WelcomePanelProps) {
+export function WelcomePanel({ onSelectPrompt, onOpenPrivacy }: WelcomePanelProps) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-1 py-8 text-center sm:py-12">
       <NexaLogo className="size-14 rounded-2xl" iconClassName="size-7" />
@@ -25,30 +36,29 @@ export function WelcomePanel({ onSelectPrompt }: WelcomePanelProps) {
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
         Explora ideas, organiza tus planes y aprende algo nuevo. Elige una sugerencia o escribe tu
-        propio mensaje.
+        propio mensaje; puedes continuar con varios turnos.
       </p>
 
       <div
         role="note"
-        aria-label="Advertencia sobre información sensible"
-        className="mt-6 flex w-full items-start gap-3 rounded-xl border border-warning-border bg-warning px-4 py-3.5 text-left"
+        aria-label="Advertencia breve sobre información sensible"
+        className="mt-5 flex w-full items-start gap-2.5 rounded-lg border border-border bg-lavender-soft/60 px-3 py-2.5 text-left"
       >
-        <ShieldAlert
-          className="mt-0.5 size-5 shrink-0 text-warning-foreground"
-          aria-hidden="true"
-        />
-        <div>
-          <h2 className="text-sm font-bold text-warning-foreground">
-            Protege tu información personal
-          </h2>
-          <p className="mt-1 text-xs leading-5 text-warning-foreground sm:text-sm sm:leading-6">
-            No compartas contraseñas, números de documento, datos bancarios ni información personal
-            sensible.
-          </p>
-        </div>
+        <ShieldAlert className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+        <p className="text-xs leading-5 text-muted-foreground">
+          No compartas contraseñas, números de documento, datos bancarios ni información personal
+          sensible.{" "}
+          <button
+            type="button"
+            onClick={onOpenPrivacy}
+            className="rounded-sm font-semibold text-primary underline underline-offset-3 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+          >
+            Privacidad
+          </button>
+        </p>
       </div>
 
-      <div className="mt-7 grid w-full gap-3 sm:grid-cols-3">
+      <div className="mt-7 grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {STARTER_PROMPTS.map((starter) => {
           const Icon = PROMPT_ICONS[starter.id];
           return (
@@ -62,10 +72,10 @@ export function WelcomePanel({ onSelectPrompt }: WelcomePanelProps) {
                 <Icon className="size-4.5" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
+                <span className="flex items-start justify-between gap-2 text-sm font-semibold text-foreground">
                   {starter.title}
                   <ArrowUpRight
-                    className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                    className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
                     aria-hidden="true"
                   />
                 </span>
