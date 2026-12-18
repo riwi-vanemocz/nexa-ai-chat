@@ -68,6 +68,6 @@ análisis de FUENTE / «No lo sé»  ◀────── agrega el prompt de s
 ## 6. Documentos relacionados
 
 - Maqueta HTML y flujo: [`maqueta-html/index.html`](../maqueta-html/index.html)
-- Prueba con otro equipo: [`semana-1-prueba-con-otro-equipo.md`](semana-1-prueba-con-otro-equipo.md)
+- Prueba con usuarios: [`semana-1-prueba-con-usuarios.md`](semana-1-prueba-con-usuarios.md)
 - Decisiones de uso responsable: [`semana-2-uso-responsable.md`](semana-2-uso-responsable.md)
 - Matriz de selección de proveedor: [`semana-3-matriz-seleccion.md`](semana-3-matriz-seleccion.md)

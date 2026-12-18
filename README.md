@@ -7,7 +7,7 @@ Nexa es un asistente de orientación cotidiana en español: ayuda a aprender, or
 | Entregable                                  | Dónde está                                                                                                                                                 |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Maquetado en HTML** (Semana 1)            | [`maqueta-html/`](maqueta-html/): HTML y CSS puro, 9 pantallas y [mapa del flujo](maqueta-html/index.html)                                                 |
-| Prueba con otro equipo (Semana 1)           | [`docs/semana-1-prueba-con-otro-equipo.md`](docs/semana-1-prueba-con-otro-equipo.md)                                                                       |
+| Prueba con usuarios (Semana 1)              | [`docs/semana-1-prueba-con-usuarios.md`](docs/semana-1-prueba-con-usuarios.md)                                                                             |
 | Decisiones de uso responsable (Semana 2)    | [`docs/semana-2-uso-responsable.md`](docs/semana-2-uso-responsable.md)                                                                                     |
 | Matriz de selección de proveedor (Semana 3) | [`docs/semana-3-matriz-seleccion.md`](docs/semana-3-matriz-seleccion.md) y [`scripts/comparar-modelos.mjs`](scripts/comparar-modelos.mjs)                  |
 | **Resumen de funciones y decisiones**       | [`docs/resumen-funciones-y-decisiones.md`](docs/resumen-funciones-y-decisiones.md): uso por varios usuarios, aviso de IA y medidas contra datos inventados |
