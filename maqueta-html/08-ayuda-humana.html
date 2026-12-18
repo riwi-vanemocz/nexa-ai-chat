@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nexa · Maqueta · Hablar con una persona</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="01-bienvenida.html">
+        <span class="logo" aria-hidden="true">N</span>
+        <span><strong>Nexa</strong><small>Asistente de orientación cotidiana</small></span>
+      </a>
+      <nav aria-label="Acciones principales">
+        <a class="btn" href="09-limites-privacidad.html">🔒 <span>Privacidad</span></a>
+        <a class="btn human" href="08-ayuda-humana.html">🙋 <span>Hablar con una persona</span></a>
+        <a class="btn" href="01-bienvenida.html">＋ <span>Nueva conversación</span></a>
+      </nav>
+    </header>
+
+    <div class="ai-banner" role="note">
+      <span aria-hidden="true">✨</span>
+      <span
+        ><b>Estás hablando con una IA.</b> Las respuestas las genera un modelo de lenguaje a través
+        de OpenRouter. Pueden contener errores: verifica la información importante.</span
+      >
+    </div>
+
+    <div class="layout">
+      <aside class="panel" aria-label="Ayuda">
+        <h2>Qué puede hacer Nexa</h2>
+        <ul>
+          <li>Explicar temas con palabras sencillas</li>
+          <li>Ayudarte a organizar estudio y tareas</li>
+          <li>Generar ideas para proyectos</li>
+        </ul>
+        <h2>Qué no hace</h2>
+        <ul>
+          <li>Diagnósticos médicos ni asesoría legal o financiera</li>
+          <li>Guardar tus conversaciones</li>
+          <li>Consultar internet en tiempo real</li>
+        </ul>
+        <a class="btn" href="09-limites-privacidad.html">Ver límites y privacidad</a>
+        <a class="btn human" href="08-ayuda-humana.html">Hablar con una persona</a>
+      </aside>
+
+      <main class="chat">
+        <div class="chat-head">
+          <div>
+            <h1>Conversación con Nexa</h1>
+            <p>Tu conversación solo existe en esta pestaña</p>
+          </div>
+          <span class="pill">IA · OpenRouter</span>
+        </div>
+        <div class="messages" aria-live="polite">
+          <div class="msg user">¿Por qué el cielo es azul?</div>
+        </div>
+        <div class="composer">
+          <form action="02-consulta-cargando.html">
+            <label class="sr-only" for="msg">Escribe tu mensaje para Nexa</label>
+            <textarea id="msg" placeholder="Escribe tu pregunta…" maxlength="1000"></textarea>
+            <span class="send disabled" aria-label="Enviar mensaje (deshabilitado)">↑</span>
+          </form>
+          <p class="limits" id="limites">
+            <b>Límites:</b> Nexa es un asistente con inteligencia artificial y puede equivocarse. No
+            sustituye asesoría médica, legal ni financiera. No escribas contraseñas, números de
+            documento ni datos bancarios.
+            <a href="09-limites-privacidad.html">Ver límites y privacidad</a>
+          </p>
+        </div>
+      </main>
+    </div>
+    <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="h-human">
+      <div class="dialog">
+        <h2 id="h-human">Hablar con una persona</h2>
+        <p>
+          Si Nexa no resolvió tu duda o el tema es delicado, una persona del equipo puede ayudarte.
+        </p>
+        <h3>Cómo contactar a una persona</h3>
+        <p>
+          Contacta a la persona responsable del proyecto por el canal en el que conociste Nexa. Nexa
+          no envía solicitudes automáticamente.
+        </p>
+        <h3>Temas de salud, dinero o legales</h3>
+        <p>Acude a un profesional. Nexa solo da información general.</p>
+        <h3>¿Es una emergencia?</h3>
+        <p>
+          No esperes una respuesta por este medio: llama a la línea de emergencias de tu país (123
+          en Colombia).
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="03-respuesta-fuente.html">Volver al chat</a>
+        </div>
+      </div>
+    </div>
+    <footer class="mock-nav" aria-label="Navegación de la maqueta">
+      <a href="07-alto-impacto.html">← Anterior</a>
+      <span class="steps"
+        >Pantalla 8/9: Hablar con una persona · <a href="01-bienvenida.html">1</a
+        ><a href="02-consulta-cargando.html">2</a><a href="03-respuesta-fuente.html">3</a
+        ><a href="04-error-honesto.html">4</a><a href="05-error-tecnico.html">5</a
+        ><a href="06-dato-privado.html">6</a><a href="07-alto-impacto.html">7</a
+        ><a href="08-ayuda-humana.html" aria-current="page">8</a
+        ><a href="09-limites-privacidad.html">9</a></span
+      >
+      <a href="09-limites-privacidad.html">Siguiente →</a>
+    </footer>
+  </body>
+</html>

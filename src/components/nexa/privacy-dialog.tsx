@@ -1,4 +1,4 @@
-import { AlertCircle, ShieldCheck, UserRound } from "lucide-react";
+import { ShieldCheck, UserRound } from "lucide-react";
 
 import {
   Dialog,
@@ -13,15 +13,37 @@ interface PrivacyDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onHumanHelp: () => void;
-  onPreviewError: () => void;
 }
 
-export function PrivacyDialog({
-  open,
-  onOpenChange,
-  onHumanHelp,
-  onPreviewError,
-}: PrivacyDialogProps) {
+const SECTIONS = [
+  {
+    id: "ia",
+    title: "Estás hablando con una IA",
+    text: "Las respuestas las genera un modelo de lenguaje (Gemma 4 de Google, con modelos de respaldo) a través de OpenRouter. Puede equivocarse, tener información desactualizada o malinterpretar tu pregunta.",
+  },
+  {
+    id: "veracidad",
+    title: "Cómo evitamos datos inventados",
+    text: "Nexa está instruida para responder «No lo sé» cuando no tenga información fiable y para no inventar cifras, nombres ni enlaces. Las fuentes se muestran como «sugeridas por la IA» y solo si son enlaces https válidos. Aun así, verifica siempre los datos importantes.",
+  },
+  {
+    id: "datos",
+    title: "Tus datos",
+    text: "No hay cuentas, base de datos ni historial guardado: la conversación vive solo en esta pestaña y desaparece al actualizar o al pulsar «Nueva conversación». Cada mensaje se envía a OpenRouter y al proveedor del modelo para generar la respuesta; los modelos gratuitos pueden registrar las solicitudes según sus propias políticas.",
+  },
+  {
+    id: "sensibles",
+    title: "Datos sensibles",
+    text: "Antes de enviar, Nexa busca patrones de documentos, tarjetas, correos, teléfonos y contraseñas, te avisa y te permite editarlos u ocultarlos. El servidor los vuelve a ocultar. Esta detección no es perfecta: evita escribir información privada.",
+  },
+  {
+    id: "impacto",
+    title: "Temas de alto impacto",
+    text: "En salud, dinero o temas legales Nexa da solo información general y te recomienda acudir a un profesional. En una emergencia, llama a la línea de emergencias de tu país (123 en Colombia).",
+  },
+];
+
+export function PrivacyDialog({ open, onOpenChange, onHumanHelp }: PrivacyDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -40,53 +62,19 @@ export function PrivacyDialog({
             Privacidad y límites de Nexa
           </DialogTitle>
           <DialogDescription className="leading-6">
-            Consulta esta información cuando quieras. El aviso breve permanece junto al chat.
+            Qué hace Nexa con tus mensajes y por qué puede equivocarse.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 text-sm leading-6 text-muted-foreground">
-          <section aria-labelledby="privacy-demo-heading">
-            <h3 id="privacy-demo-heading" className="font-bold text-foreground">
-              En esta demostración
-            </h3>
-            <p className="mt-1">
-              Actualmente, la demo no envía mensajes a un proveedor de IA ni guarda el historial. La
-              conversación solo vive en esta sesión y desaparece al actualizar la página.
-            </p>
-          </section>
-
-          <section aria-labelledby="privacy-future-heading">
-            <h3 id="privacy-future-heading" className="font-bold text-foreground">
-              Cuando se conecte un modelo
-            </h3>
-            <p className="mt-1">
-              Tus mensajes se procesarán mediante un proveedor de inteligencia artificial cuando
-              conectemos el modelo. Antes de habilitarlo se revisará la configuración del servicio;
-              esta maqueta no asegura políticas de retención de servicios externos.
-            </p>
-          </section>
-
-          <section aria-labelledby="privacy-sensitive-heading">
-            <h3 id="privacy-sensitive-heading" className="font-bold text-foreground">
-              Protege tus datos
-            </h3>
-            <p className="mt-1">
-              No ingreses cédula, contraseñas, datos bancarios ni información personal sensible.
-              Esta versión no detecta ni bloquea automáticamente esos datos. Una futura validación
-              en el servidor puede reducir riesgos, pero no garantiza detectar todo dato sensible.
-            </p>
-          </section>
-
-          <section aria-labelledby="privacy-limits-heading">
-            <h3 id="privacy-limits-heading" className="font-bold text-foreground">
-              Límites de la maqueta
-            </h3>
-            <p className="mt-1">
-              Las respuestas son ejemplos preescritos, no verifican información en tiempo real y no
-              sustituyen asesoría profesional. La fuente de la tarjeta de cultura general es un
-              enlace estático para explorar el flujo.
-            </p>
-          </section>
+          {SECTIONS.map((section) => (
+            <section key={section.id} aria-labelledby={`privacy-${section.id}`}>
+              <h3 id={`privacy-${section.id}`} className="font-bold text-foreground">
+                {section.title}
+              </h3>
+              <p className="mt-1">{section.text}</p>
+            </section>
+          ))}
         </div>
 
         <div className="grid gap-2 border-t border-border pt-4 sm:grid-cols-2">
@@ -101,27 +89,15 @@ export function PrivacyDialog({
             <UserRound className="size-3.5" aria-hidden="true" />
             Hablar con una persona
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              onOpenChange(false);
-              onPreviewError();
-            }}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
-          >
-            <AlertCircle className="size-3.5" aria-hidden="true" />
-            Ver error técnico de demostración
-          </button>
+          <DialogClose asChild>
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+            >
+              Entendido
+            </button>
+          </DialogClose>
         </div>
-
-        <DialogClose asChild>
-          <button
-            type="button"
-            className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
-          >
-            Volver al chat
-          </button>
-        </DialogClose>
       </DialogContent>
     </Dialog>
   );

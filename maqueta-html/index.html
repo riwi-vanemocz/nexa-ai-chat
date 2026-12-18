@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nexa · Maqueta HTML y flujo de interacción</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="doc">
+      <h1>Nexa · Maqueta navegable y flujo de interacción</h1>
+      <p class="lead">
+        Prototipo en HTML y CSS puro (sin JavaScript ni frameworks), hecho antes de construir la
+        versión conectada en Lovable. Cada pantalla es un archivo; los botones y enlaces llevan a la
+        siguiente pantalla del recorrido. Abre <a href="01-bienvenida.html">la pantalla 1</a> para
+        empezar.
+      </p>
+
+      <h2>Flujo principal: consulta → respuesta → fuente → error</h2>
+      <div class="flow">
+        <div class="step">
+          <span class="n">1</span>
+          <div>
+            <h3><a href="01-bienvenida.html">Bienvenida (estado vacío)</a></h3>
+            <p>
+              Presentación, sugerencias, aviso permanente «Estás hablando con una IA» y aviso de
+              límites junto al campo de texto.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">2</span>
+          <div>
+            <h3><a href="02-consulta-cargando.html">Consulta enviada (cargando)</a></h3>
+            <p>
+              El mensaje de la persona aparece a la derecha y Nexa muestra «escribiendo…». El campo
+              se bloquea para evitar envíos dobles.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">3</span>
+          <div>
+            <h3><a href="03-respuesta-fuente.html">Respuesta con fuente</a></h3>
+            <p>
+              Cada respuesta lleva la etiqueta «Respuesta generada por IA». La fuente se muestra
+              como «sugerida» con la invitación a verificarla.
+            </p>
+          </div>
+        </div>
+        <p class="branch">
+          ↳ Si el modelo no tiene información suficiente →
+          <a href="04-error-honesto.html">4. Error honesto</a>: dice «no lo sé», no inventa cifras
+          ni fuentes y ofrece alternativas.
+        </p>
+        <p class="branch">
+          ↳ Si el servicio falla (tiempo de espera, límite de uso) →
+          <a href="05-error-tecnico.html">5. Error técnico</a>: Reintentar · Volver al chat · Hablar
+          con una persona.
+        </p>
+      </div>
+
+      <h2>Flujos de uso responsable</h2>
+      <div class="flow">
+        <div class="step">
+          <span class="n">6</span>
+          <div>
+            <h3><a href="06-dato-privado.html">Dato privado detectado antes de enviar</a></h3>
+            <p>
+              Si el texto parece contener un documento, tarjeta, correo, teléfono o contraseña, se
+              avisa antes de enviarlo al proveedor y se ofrece editar u ocultar el dato.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">7</span>
+          <div>
+            <h3><a href="07-alto-impacto.html">Recomendación de alto impacto</a></h3>
+            <p>
+              Salud, dinero o temas legales: información general, aviso de emergencia cuando aplica
+              y derivación a un profesional o persona.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Salidas siempre disponibles</h2>
+      <div class="flow">
+        <div class="step">
+          <span class="n">8</span>
+          <div>
+            <h3><a href="08-ayuda-humana.html">Hablar con una persona</a></h3>
+            <p>
+              Botón fijo en el encabezado, en el panel lateral y dentro de cada respuesta delicada o
+              error.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">9</span>
+          <div>
+            <h3><a href="09-limites-privacidad.html">Límites y privacidad</a></h3>
+            <p>
+              Qué hace y qué no hace Nexa, qué pasa con los mensajes y por qué puede equivocarse.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Diagrama del flujo</h2>
+      <pre
+        style="
+          background: #fff;
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 16px;
+          overflow: auto;
+          font-size: 13px;
+        "
+      >
+[1 Bienvenida] ──escribe / elige sugerencia──▶ ¿dato privado? ──sí──▶ [6 Aviso] ──editar──▶ [1]
+                                                  │ no                    └──ocultar y enviar──┐
+                                                  ▼                                            ▼
+                                            [2 Cargando] ◀───────────────────────────── Reintentar
+                                                  │                                            ▲
+                       ┌──────────────────────────┼──────────────────────────┐                │
+                       ▼                          ▼                          ▼                │
+             [3 Respuesta + fuente]     [4 Error honesto]          [5 Error técnico] ─────────┘
+                       │                 «no lo sé»                        │
+             tema de alto impacto                │                          │
+                       ▼                          ▼                          ▼
+             [7 Info general + 123] ─────▶ [8 Hablar con una persona] ◀─────┘
+                                                  ▲
+               Encabezado (siempre) ─ Privacidad [9] ─ Nueva conversación [1]
+</pre>
+
+      <h2>Prueba con otro equipo</h2>
+      <p>
+        El guion de la prueba y el registro de hallazgos están en
+        <code>docs/semana-1-prueba-con-otro-equipo.md</code>.
+      </p>
+    </main>
+  </body>
+</html>

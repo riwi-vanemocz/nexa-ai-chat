@@ -1,16 +1,28 @@
-import { ArrowUp, LockKeyhole, Sparkles } from "lucide-react";
+import { ArrowUp, EyeOff, LockKeyhole, ShieldAlert, Sparkles } from "lucide-react";
 import { type FormEvent, type KeyboardEvent } from "react";
 
-import { canSendMessage, MAX_MESSAGE_LENGTH, type ChatStatus } from "@/lib/nexa-demo";
+import type { SensitiveWarning } from "@/hooks/use-nexa-chat";
+import { canSendMessage, MAX_MESSAGE_LENGTH, type ChatStatus } from "@/lib/nexa-chat";
 
 interface ChatComposerProps {
   draft: string;
   status: ChatStatus;
   onDraftChange: (draft: string) => void;
   onSend: (message: string) => void;
+  sensitiveWarning: SensitiveWarning | null;
+  onSendRedacted: () => void;
+  onEditSensitive: () => void;
 }
 
-export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatComposerProps) {
+export function ChatComposer({
+  draft,
+  status,
+  onDraftChange,
+  onSend,
+  sensitiveWarning,
+  onSendRedacted,
+  onEditSensitive,
+}: ChatComposerProps) {
   const canSend = canSendMessage(draft, status);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -27,6 +39,38 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
 
   return (
     <div className="shrink-0 border-t border-border bg-card p-3 sm:p-5">
+      {sensitiveWarning && (
+        <div
+          role="alert"
+          className="mx-auto mb-3 w-full max-w-4xl rounded-xl border border-warning-border bg-warning p-3 text-warning-foreground"
+        >
+          <p className="flex items-start gap-2 text-sm font-bold">
+            <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            Tu mensaje parece contener datos privados: {sensitiveWarning.kinds.join(", ")}.
+          </p>
+          <p className="mt-1 pl-6 text-xs leading-5">
+            Nexa no necesita esos datos para ayudarte y el mensaje se enviaría a un proveedor
+            externo de IA. No lo enviamos todavía.
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2 pl-6">
+            <button
+              type="button"
+              onClick={onEditSensitive}
+              className="inline-flex items-center rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+            >
+              Editar mensaje
+            </button>
+            <button
+              type="button"
+              onClick={onSendRedacted}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-warning-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:bg-lavender-soft focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+            >
+              <EyeOff className="size-3.5" aria-hidden="true" />
+              Enviar ocultando los datos
+            </button>
+          </div>
+        </div>
+      )}
       <form
         onSubmit={handleSubmit}
         className="mx-auto w-full max-w-4xl"
@@ -47,11 +91,7 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
             // Preview tooling can hide the text caret before React hydrates.
             suppressHydrationWarning
             disabled={status === "typing"}
-            placeholder={
-              status === "typing"
-                ? "Nexa está preparando una respuesta de demostración…"
-                : "Escribe tu mensaje..."
-            }
+            placeholder={status === "typing" ? "Nexa está escribiendo…" : "Escribe tu pregunta..."}
             className="max-h-36 min-h-14 w-full resize-none bg-transparent px-2 py-1.5 text-sm leading-6 text-foreground outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-16"
           />
           <div className="flex items-end justify-between gap-3 px-1 pb-0.5">
@@ -83,14 +123,15 @@ export function ChatComposer({ draft, status, onDraftChange, onSend }: ChatCompo
           <p className="flex items-start justify-center gap-1.5 text-[11px] leading-4 text-muted-foreground">
             <Sparkles className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
             <span>
-              Modo demostración: respuestas de ejemplo, no es una IA conectada ni verifica
-              información en tiempo real. No sustituye asesoría profesional.
+              Nexa es una IA y puede equivocarse. No consulta internet en tiempo real y no sustituye
+              asesoría médica, legal ni financiera.
             </span>
           </p>
           <p className="flex items-start justify-center gap-1.5 text-[11px] leading-4 text-muted-foreground">
             <LockKeyhole className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
             <span>
-              No compartas datos sensibles. La demo no envía mensajes ni guarda el historial.
+              No compartas datos sensibles. Tus mensajes se envían al proveedor de IA y no se
+              guardan en Nexa.
             </span>
           </p>
         </div>

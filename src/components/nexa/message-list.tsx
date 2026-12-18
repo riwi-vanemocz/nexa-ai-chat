@@ -1,13 +1,20 @@
 import { AlertCircle, Bot, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
-import type { ChatMessage, ChatStatus, StarterPrompt } from "@/lib/nexa-demo";
+import {
+  ERROR_MESSAGES,
+  type ChatErrorCode,
+  type ChatMessage,
+  type ChatStatus,
+  type StarterPrompt,
+} from "@/lib/nexa-chat";
 import { MessageBubble } from "./message-bubble";
 import { WelcomePanel } from "./welcome-panel";
 
 interface MessageListProps {
   messages: ChatMessage[];
   status: ChatStatus;
+  errorCode: ChatErrorCode | null;
   onSelectPrompt: (prompt: StarterPrompt) => void;
   onRetry: () => void;
   onDismissError: () => void;
@@ -19,6 +26,7 @@ interface MessageListProps {
 export function MessageList({
   messages,
   status,
+  errorCode,
   onSelectPrompt,
   onRetry,
   onDismissError,
@@ -71,7 +79,7 @@ export function MessageList({
             <div
               className="flex items-start gap-2.5"
               role="status"
-              aria-label="Nexa está preparando una respuesta de demostración"
+              aria-label="Nexa está escribiendo una respuesta"
             >
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-lavender-soft text-primary">
                 <Bot className="size-4" aria-hidden="true" />
@@ -84,7 +92,7 @@ export function MessageList({
                     <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:240ms] motion-reduce:animate-none" />
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    Nexa está preparando una respuesta de demostración…
+                    Nexa está escribiendo… (los modelos gratuitos pueden tardar unos segundos)
                   </span>
                 </div>
               </div>
@@ -98,15 +106,12 @@ export function MessageList({
             >
               <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold tracking-wide uppercase">
-                  Ejemplo de error técnico de demostración
-                </p>
+                <p className="text-xs font-bold tracking-wide uppercase">Error técnico</p>
                 <h2 className="mt-1 text-sm font-bold">
-                  No se pudo completar la solicitud. Inténtalo de nuevo.
+                  {ERROR_MESSAGES[errorCode ?? "upstream"].title}
                 </h2>
                 <p className="mt-1 text-xs leading-5 sm:text-sm">
-                  Este aviso es simulado: no se consultó un proveedor ni ocurrió una falla real de
-                  red.
+                  {ERROR_MESSAGES[errorCode ?? "upstream"].detail}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
@@ -123,6 +128,13 @@ export function MessageList({
                     className="inline-flex items-center rounded-lg px-3 py-2 text-xs font-semibold text-destructive-ink underline underline-offset-4 transition-colors hover:bg-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     Volver al chat
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onHumanHelp}
+                    className="inline-flex items-center rounded-lg px-3 py-2 text-xs font-semibold text-destructive-ink underline underline-offset-4 transition-colors hover:bg-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+                  >
+                    Hablar con una persona
                   </button>
                 </div>
               </div>

@@ -8,7 +8,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-import { STARTER_PROMPTS, type StarterPrompt } from "@/lib/nexa-demo";
+import { STARTER_PROMPTS, type StarterPrompt } from "@/lib/nexa-chat";
 import { NexaLogo } from "./nexa-logo";
 
 const PROMPT_ICONS = {
@@ -16,7 +16,7 @@ const PROMPT_ICONS = {
   explain: BrainCircuit,
   brainstorm: Lightbulb,
   source: BookOpenCheck,
-  "honest-error": CircleHelp,
+  honest: CircleHelp,
 };
 
 interface WelcomePanelProps {
@@ -35,8 +35,8 @@ export function WelcomePanel({ onSelectPrompt, onOpenPrivacy }: WelcomePanelProp
         Hola, soy Nexa. ¿En qué puedo ayudarte hoy?
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-        Explora ideas, organiza tus planes y aprende algo nuevo. Elige una sugerencia o escribe tu
-        propio mensaje; puedes continuar con varios turnos.
+        Soy una inteligencia artificial: te ayudo a aprender, organizar tus planes y generar ideas.
+        Cuando no sepa algo, te diré «No lo sé» en lugar de inventarlo.
       </p>
 
       <div
@@ -47,13 +47,13 @@ export function WelcomePanel({ onSelectPrompt, onOpenPrivacy }: WelcomePanelProp
         <ShieldAlert className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
         <p className="text-xs leading-5 text-muted-foreground">
           No compartas contraseñas, números de documento, datos bancarios ni información personal
-          sensible.{" "}
+          sensible. Si detecto alguno, te avisaré antes de enviarlo.{" "}
           <button
             type="button"
             onClick={onOpenPrivacy}
             className="rounded-sm font-semibold text-primary underline underline-offset-3 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
           >
-            Privacidad
+            Privacidad y límites
           </button>
         </p>
       </div>

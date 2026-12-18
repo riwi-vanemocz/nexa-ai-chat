@@ -9,6 +9,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+/**
+ * Canal humano real. Déjalo en null si todavía no hay uno: nunca se muestra un contacto inventado.
+ */
+const HUMAN_CONTACT: { label: string; href: string } | null = null;
+
 interface HumanHelpDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -30,18 +35,33 @@ export function HumanHelpDialog({ open, onOpenChange }: HumanHelpDialogProps) {
           </div>
           <DialogTitle className="text-xl text-foreground">Hablar con una persona</DialogTitle>
           <DialogDescription className="leading-6">
-            Esta es la salida de ayuda humana prevista para Nexa.
+            Si Nexa no resolvió tu duda o el tema es delicado, una persona puede ayudarte.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-3 text-sm leading-6 text-muted-foreground">
+          {HUMAN_CONTACT ? (
+            <p>
+              Escríbele al equipo de Nexa:{" "}
+              <a
+                href={HUMAN_CONTACT.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                {HUMAN_CONTACT.label}
+              </a>
+              . Respondemos en horario hábil. Al escribir, no incluyas datos sensibles.
+            </p>
+          ) : (
+            <p>
+              Contacta a la persona responsable de este proyecto por el canal en el que conociste
+              Nexa. Nexa no envía solicitudes automáticamente.
+            </p>
+          )}
           <p>
-            El canal humano todavía no está conectado en esta maqueta. En la versión real se
-            configurará un canal oficial para solicitar ayuda.
-          </p>
-          <p>
-            Aquí no se muestra un correo, teléfono o contacto inventado y no se ha enviado ninguna
-            solicitud. Esta pantalla solo permite recorrer el flujo y volver al chat.
+            Para temas de salud, dinero o asuntos legales, acude a un profesional. Nexa solo da
+            información general.
           </p>
         </div>
 
@@ -49,8 +69,8 @@ export function HumanHelpDialog({ open, onOpenChange }: HumanHelpDialogProps) {
           role="note"
           className="rounded-xl border border-border bg-lavender-soft/60 p-3 text-xs leading-5 text-muted-foreground"
         >
-          Si Nexa no puede ayudarte en la demostración, consulta una fuente confiable o acude a una
-          persona por un canal que ya conozcas fuera de esta maqueta.
+          <strong>¿Es una emergencia?</strong> No esperes respuesta por este medio: llama a la línea
+          de emergencias de tu país (123 en Colombia).
         </div>
 
         <DialogClose asChild>

@@ -1,6 +1,6 @@
-import { AlertCircle, Bot, ExternalLink, UserRound } from "lucide-react";
+import { AlertCircle, Bot, EyeOff, ExternalLink, UserRound } from "lucide-react";
 
-import type { ChatMessage } from "@/lib/nexa-demo";
+import type { ChatMessage } from "@/lib/nexa-chat";
 import { cn } from "@/lib/utils";
 
 interface MessageBubbleProps {
@@ -24,6 +24,12 @@ export function MessageBubble({ message, onHumanHelp, onReturnToChat }: MessageB
           <div className="rounded-2xl rounded-tr-md bg-primary px-4 py-3 text-sm leading-6 whitespace-pre-wrap text-primary-foreground shadow-xs">
             {message.content}
           </div>
+          {message.redacted && (
+            <p className="mt-1.5 flex items-center justify-end gap-1 pr-1 text-[11px] text-muted-foreground">
+              <EyeOff className="size-3" aria-hidden="true" />
+              Se ocultaron datos privados antes de enviar el mensaje
+            </p>
+          )}
         </div>
       </article>
     );
@@ -32,9 +38,7 @@ export function MessageBubble({ message, onHumanHelp, onReturnToChat }: MessageB
   return (
     <article
       className="flex items-start gap-2.5"
-      aria-label={
-        isHonestError ? "Ejemplo de error honesto de Nexa" : "Respuesta de demostración de Nexa"
-      }
+      aria-label={isHonestError ? "Nexa indica que no tiene la información" : "Respuesta de Nexa"}
     >
       <span
         className={cn(
@@ -59,7 +63,7 @@ export function MessageBubble({ message, onHumanHelp, onReturnToChat }: MessageB
                 : "bg-lavender-soft text-primary",
             )}
           >
-            {isHonestError ? "Error honesto · ejemplo" : "Demostración"}
+            {isHonestError ? "Sin información suficiente" : "Respuesta generada por IA"}
           </span>
         </div>
         <div
@@ -74,21 +78,20 @@ export function MessageBubble({ message, onHumanHelp, onReturnToChat }: MessageB
 
           {source && (
             <div className="mt-4 border-t border-border pt-3">
-              <p className="text-xs font-bold text-foreground">Fuente</p>
+              <p className="text-xs font-bold text-foreground">Fuente sugerida por la IA</p>
               <p className="mt-1 text-xs font-semibold text-foreground">{source.title}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{source.organization}</p>
               <a
                 href={source.url}
                 target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-md text-xs font-bold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
-                aria-label={`Consulta la fuente: ${source.title} (se abre en una nueva pestaña)`}
+                rel="noopener noreferrer nofollow"
+                className="mt-1 inline-flex max-w-full items-center gap-1.5 rounded-md text-xs font-bold break-all text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+                aria-label={`Abrir la fuente sugerida: ${source.title} (se abre en una nueva pestaña)`}
               >
-                Consulta la fuente
-                <ExternalLink className="size-3.5" aria-hidden="true" />
+                {source.url}
+                <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
               </a>
               <p className="mt-2 text-[11px] leading-4 text-muted-foreground">
-                Muestra estática de la maqueta; no es una consulta en vivo.
+                La IA puede equivocarse al citar. Abre el enlace y confirma el dato antes de usarlo.
               </p>
             </div>
           )}
@@ -108,7 +111,7 @@ export function MessageBubble({ message, onHumanHelp, onReturnToChat }: MessageB
                 onClick={onReturnToChat}
                 className="inline-flex items-center rounded-lg px-3 py-2 text-xs font-semibold text-warning-foreground underline underline-offset-4 transition-colors hover:bg-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
               >
-                Volver al chat
+                Reformular la pregunta
               </button>
             </div>
           )}
