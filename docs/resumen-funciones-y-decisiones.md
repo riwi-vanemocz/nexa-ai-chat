@@ -26,7 +26,7 @@ Nexa está publicada en un enlace público y varias personas pueden usarla al mi
 - **Límite por visitante.** Máximo 8 mensajes por minuto por dirección IP, para que una sola persona no agote el cupo de todas. Es un límite de mejor esfuerzo: cada instancia del servidor lleva su propia cuenta.
 - **Límites de tamaño.** Máximo 1000 caracteres por mensaje, 12 mensajes de contexto y validación de la entrada con `zod`. Así una conversación larga no dispara el consumo.
 - **Cupo compartido del modelo gratuito.** Todas las personas comparten la misma clave de OpenRouter. Los modelos `:free` tienen un límite diario de solicitudes por cuenta. Cuando se alcanza, Nexa muestra «Nexa recibió demasiadas consultas» en vez de fallar en silencio.
-- **Respaldo automático.** Si el modelo principal está saturado, OpenRouter prueba los dos modelos de respaldo de la matriz (parámetro `models`).
+- **Respaldo automático.** Si el modelo principal está saturado, OpenRouter prueba el modelo de respaldo elegido en la matriz (Nemotron 3.5 Super VL) (parámetro `models`).
 
 ## 3. Aviso de que se está usando IA
 

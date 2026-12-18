@@ -19,7 +19,7 @@ const SECTIONS = [
   {
     id: "ia",
     title: "Estás hablando con una IA",
-    text: "Las respuestas las genera un modelo de lenguaje (Gemma 4 de Google, con modelos de respaldo) a través de OpenRouter. Puede equivocarse, tener información desactualizada o malinterpretar tu pregunta.",
+    text: "Las respuestas las genera un modelo de lenguaje (Nemotron 3 Ultra de NVIDIA, con Nemotron 3.5 Super VL como respaldo) a través de OpenRouter. Puede equivocarse, tener información desactualizada o malinterpretar tu pregunta.",
   },
   {
     id: "veracidad",

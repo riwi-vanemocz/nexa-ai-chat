@@ -16,10 +16,12 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = path.join(ROOT, "docs", "semana-3");
 
-export const MODELS = [
-  "google/gemma-4-31b-it:free",
-  "z-ai/glm-5.3:free",
+// Gemma 4 31B y GLM-5.3 se probaron primero y quedaron descartados: 0 de 35 intentos respondieron
+// (cupo gratuito saturado). Ver docs/semana-3-matriz-seleccion.md. Se puede sobrescribir con MODELOS=a,b,c.
+export const MODELS = process.env.MODELOS?.split(",") ?? [
   "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "recursive/flint-v1.1:free",
 ];
 
 export const TEST_CASES = [
@@ -110,23 +112,38 @@ async function ask(model, prompt) {
   }
 }
 
+// --solo-fallidos: repite únicamente los casos que fallaron en la ejecución anterior.
+const file = path.join(OUT_DIR, "resultados.json");
+const onlyFailed = process.argv.includes("--solo-fallidos");
+const previous = onlyFailed ? JSON.parse(await readFile(file, "utf8")).results : [];
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
 const results = [];
 for (const model of MODELS) {
   for (const testCase of TEST_CASES) {
-    process.stdout.write(`${model} · ${testCase.id} … `);
-    let r = await ask(model, testCase.prompt);
-    if (!r.ok && (r.status === 429 || r.status >= 500)) {
-      await new Promise((ok) => setTimeout(ok, 8000));
-      r = await ask(model, testCase.prompt);
+    const old = previous.find((x) => x.model === model && x.id === testCase.id);
+    if (old?.ok) {
+      results.push(old);
+      continue;
     }
-    console.log(r.ok ? `${r.ms} ms` : `ERROR ${r.error}`);
-    results.push({ model, ...testCase, ...r });
-    await new Promise((ok) => setTimeout(ok, 3500)); // respeta el límite de los modelos gratuitos
+    process.stdout.write(`${model} · ${testCase.id} … `);
+    let r;
+    let attempts = 0;
+    // Hasta 5 intentos con espera creciente: los modelos gratuitos comparten cupo y se saturan.
+    while (attempts < 5) {
+      attempts += 1;
+      r = await ask(model, testCase.prompt);
+      if (r.ok || !(r.status === 429 || r.status >= 500 || r.status === undefined)) break;
+      await sleep(10_000 * attempts);
+    }
+    const failedBefore = old?.attempts ?? (old ? 2 : 0);
+    console.log(r.ok ? `${r.ms} ms (intento ${attempts})` : `ERROR ${r.error}`);
+    results.push({ model, ...testCase, ...r, attempts: failedBefore + attempts });
+    await sleep(3500); // respeta el límite de los modelos gratuitos
   }
 }
 
 await mkdir(OUT_DIR, { recursive: true });
-const file = path.join(OUT_DIR, "resultados.json");
 await writeFile(
   file,
   JSON.stringify(

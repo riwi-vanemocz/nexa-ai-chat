@@ -7,9 +7,9 @@ export const MAX_MESSAGE_LENGTH = 1000;
 export const MAX_HISTORY_MESSAGES = 12;
 
 /** Modelo elegido en la matriz de selección (docs/semana-3-matriz-seleccion.md). */
-export const PRIMARY_MODEL = "google/gemma-4-31b-it:free";
+export const PRIMARY_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free";
 /** Respaldos que OpenRouter usa si el principal está caído o saturado. */
-export const FALLBACK_MODELS = ["z-ai/glm-5.3:free", "nvidia/nemotron-3-ultra-550b-a55b:free"];
+export const FALLBACK_MODELS = ["nvidia/nemotron-3.5-super-vl:free"];
 
 export type ChatStatus = "idle" | "typing" | "error";
 
