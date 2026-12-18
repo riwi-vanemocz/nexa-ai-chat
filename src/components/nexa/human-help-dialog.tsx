@@ -17,7 +17,13 @@ interface HumanHelpDialogProps {
 export function HumanHelpDialog({ open, onOpenChange }: HumanHelpDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-2xl border-border bg-card p-5 sm:p-6">
+      <DialogContent
+        className="rounded-2xl border-border bg-card p-5 sm:p-6"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          document.getElementById("nexa-message")?.focus();
+        }}
+      >
         <DialogHeader>
           <div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-lavender-soft text-primary">
             <UserRound className="size-5" aria-hidden="true" />
