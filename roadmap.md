@@ -7,5 +7,5 @@
 - [x] Semana 2 · Decisiones de uso responsable (`docs/semana-2-uso-responsable.md`)
 - [x] Semana 3 · Comparación de tres modelos y matriz (`docs/semana-3-matriz-seleccion.md`)
 - [x] Conexión con OpenRouter desde el servidor (`src/lib/chat.functions.ts`)
-- [ ] Configurar el secreto `OPENROUTER_API_KEY` en Lovable y publicar
-- [ ] Agregar el enlace público al README y armar el .zip
+- [x] Configurar el secreto `OPENROUTER_API_KEY` en Lovable y publicar
+- [x] Agregar el enlace público al README y armar el .zip

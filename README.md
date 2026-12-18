@@ -2,6 +2,8 @@
 
 Nexa es un asistente de orientación cotidiana en español: ayuda a aprender, organizar el estudio y generar ideas. Este repositorio es la **entrega de IA del Trayecto 2**.
 
+**Chatbot publicado:** https://nexa-personal-chat-companion.lovable.app/
+
 | Entregable                                  | Dónde está                                                                                                                                                 |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Maquetado en HTML** (Semana 1)            | [`maqueta-html/`](maqueta-html/): HTML y CSS puro, 9 pantallas y [mapa del flujo](maqueta-html/index.html)                                                 |
@@ -10,7 +12,7 @@ Nexa es un asistente de orientación cotidiana en español: ayuda a aprender, or
 | Matriz de selección de proveedor (Semana 3) | [`docs/semana-3-matriz-seleccion.md`](docs/semana-3-matriz-seleccion.md) y [`scripts/comparar-modelos.mjs`](scripts/comparar-modelos.mjs)                  |
 | **Resumen de funciones y decisiones**       | [`docs/resumen-funciones-y-decisiones.md`](docs/resumen-funciones-y-decisiones.md): uso por varios usuarios, aviso de IA y medidas contra datos inventados |
 | **Conexión con OpenRouter**                 | [`src/lib/chat.functions.ts`](src/lib/chat.functions.ts) (servidor) y [`src/lib/system-prompt.txt`](src/lib/system-prompt.txt)                             |
-| **Chatbot publicado**                       | _enlace público de Lovable, por completar_                                                                                                                 |
+| **Chatbot publicado**                       | https://nexa-personal-chat-companion.lovable.app/                                                                                                          |
 
 ## Cómo ver la maqueta HTML
 
